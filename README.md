@@ -2,6 +2,7 @@ CursoNodeRed
 ============
 
 Test de Proyectos en Node Red
+Para el curso de IngeLearn Abril 2026
 
 ### About
 

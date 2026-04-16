@@ -1,0 +1,718 @@
+[
+    {
+        "id": "10595a0a2d9db4f1",
+        "type": "tab",
+        "label": "Flujo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "7fce9a310513dd97",
+        "type": "tab",
+        "label": "Dashboard",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a13be3829a21782a",
+        "type": "group",
+        "z": "10595a0a2d9db4f1",
+        "name": "Simulacion de Sensor de Temperarura",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "57a07010335874b2",
+            "624fec64a5b87b37",
+            "38621e435f36229c"
+        ],
+        "x": 34,
+        "y": 59,
+        "w": 892,
+        "h": 82
+    },
+    {
+        "id": "b0506dc122f0d663",
+        "type": "mqtt-broker",
+        "name": "https://test.mosquitto.org/",
+        "broker": "curso/nodered/sensor/temperatura",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "48b8d921b13590bf",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "8394d56698c81109",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094ce",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "d542b7e5a8e2a7c4",
+        "type": "ui-page",
+        "name": "Pagina Principal",
+        "ui": "48b8d921b13590bf",
+        "path": "/paginaprincipal",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "8394d56698c81109",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "87c860f57c563b67",
+        "type": "ui-group",
+        "name": "Control de Proceso",
+        "page": "d542b7e5a8e2a7c4",
+        "width": "2",
+        "height": "2",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "dddb8c1fd32daeb1",
+        "type": "ui-page",
+        "name": "Configuracion Alarmas",
+        "ui": "48b8d921b13590bf",
+        "path": "/page2",
+        "icon": "alarm-light",
+        "layout": "grid",
+        "theme": "8394d56698c81109",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "72b13f39bf8c72d5",
+        "type": "ui-group",
+        "name": "Parametros del Proceso",
+        "page": "d542b7e5a8e2a7c4",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "9af3cbe59ca6a44f",
+        "type": "ui-group",
+        "name": "Alarmas",
+        "page": "d542b7e5a8e2a7c4",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "6c3a9e8628c3bc13",
+        "type": "ui-group",
+        "name": "Medidas Electricas",
+        "page": "d542b7e5a8e2a7c4",
+        "width": 6,
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "8ffa86306b5074f1",
+        "type": "function",
+        "z": "10595a0a2d9db4f1",
+        "name": "Definir Alarma 2",
+        "func": "msg.payload = {\n    variable : msg.payload,\n    descripcionc: \" Alarma2\",\n    prioridad : 1\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 340,
+        "wires": [
+            [
+                "db463a0e1db43921"
+            ]
+        ]
+    },
+    {
+        "id": "c995a75f32e574ee",
+        "type": "switch",
+        "z": "10595a0a2d9db4f1",
+        "name": "Condicion  Alarma 2",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "true"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 270,
+        "y": 340,
+        "wires": [
+            [
+                "8ffa86306b5074f1"
+            ]
+        ]
+    },
+    {
+        "id": "8defeace1b4e4f3a",
+        "type": "mqtt in",
+        "z": "10595a0a2d9db4f1",
+        "name": "",
+        "topic": "curso/nodered/sensor/temperatura",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "b0506dc122f0d663",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 460,
+        "wires": [
+            [
+                "ac149fdc4eeef63e"
+            ]
+        ]
+    },
+    {
+        "id": "ac149fdc4eeef63e",
+        "type": "switch",
+        "z": "10595a0a2d9db4f1",
+        "name": "Condicion Alarma Temperatura",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "60",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 490,
+        "y": 460,
+        "wires": [
+            [
+                "6cf0ec2a48d40e3b"
+            ]
+        ]
+    },
+    {
+        "id": "57203570fbe87823",
+        "type": "link out",
+        "z": "10595a0a2d9db4f1",
+        "name": "link out 1",
+        "mode": "link",
+        "links": [],
+        "x": 915,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "db463a0e1db43921",
+        "type": "link out",
+        "z": "10595a0a2d9db4f1",
+        "name": "link out 2",
+        "mode": "link",
+        "links": [],
+        "x": 755,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "57a07010335874b2",
+        "type": "inject",
+        "z": "10595a0a2d9db4f1",
+        "g": "a13be3829a21782a",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 100,
+        "wires": [
+            [
+                "624fec64a5b87b37"
+            ]
+        ]
+    },
+    {
+        "id": "624fec64a5b87b37",
+        "type": "function",
+        "z": "10595a0a2d9db4f1",
+        "g": "a13be3829a21782a",
+        "name": "Generar Valor de Temperatura",
+        "func": "msg.payload = Math.random ()*(75-20)+ 20;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 100,
+        "wires": [
+            [
+                "38621e435f36229c"
+            ]
+        ]
+    },
+    {
+        "id": "38621e435f36229c",
+        "type": "mqtt out",
+        "z": "10595a0a2d9db4f1",
+        "g": "a13be3829a21782a",
+        "name": "",
+        "topic": "curso/nodered/sensor/temperatura",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "b0506dc122f0d663",
+        "x": 760,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "bc39cced91f4b288",
+        "type": "function",
+        "z": "10595a0a2d9db4f1",
+        "name": "Definir Alarma 1",
+        "func": "msg.payload = {\n    variable : msg.payload,\n    descripcionc: \" Alarma1\",\n    prioridad : 1\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 240,
+        "wires": [
+            [
+                "94759068dc6be98e"
+            ]
+        ]
+    },
+    {
+        "id": "cc99fe237224ac25",
+        "type": "switch",
+        "z": "10595a0a2d9db4f1",
+        "name": "Condicion  Alarma 1",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "true"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 270,
+        "y": 240,
+        "wires": [
+            [
+                "bc39cced91f4b288"
+            ]
+        ]
+    },
+    {
+        "id": "94759068dc6be98e",
+        "type": "link out",
+        "z": "10595a0a2d9db4f1",
+        "name": "link out 3",
+        "mode": "link",
+        "links": [],
+        "x": 755,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "6cf0ec2a48d40e3b",
+        "type": "function",
+        "z": "10595a0a2d9db4f1",
+        "name": "Definir Alarma 2",
+        "func": "msg.payload = {\n    variable : msg.payload,\n    descripcionc: \" Temperatura Elevada\",\n    prioridad : 2\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 460,
+        "wires": [
+            [
+                "57203570fbe87823"
+            ]
+        ]
+    },
+    {
+        "id": "1a79cfcbe5ca1452",
+        "type": "ui-button",
+        "z": "7fce9a310513dd97",
+        "group": "87c860f57c563b67",
+        "name": "",
+        "label": "Prender",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "true",
+        "payloadType": "bool",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 260,
+        "y": 300,
+        "wires": [
+            [
+                "4063dd31d62f73f4"
+            ]
+        ]
+    },
+    {
+        "id": "a07aff6a4c673c18",
+        "type": "ui-button",
+        "z": "7fce9a310513dd97",
+        "group": "87c860f57c563b67",
+        "name": "",
+        "label": "Apagar",
+        "order": 3,
+        "width": "3",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "false",
+        "payloadType": "bool",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 260,
+        "y": 360,
+        "wires": [
+            [
+                "4063dd31d62f73f4"
+            ]
+        ]
+    },
+    {
+        "id": "4f0abdd6b470200e",
+        "type": "ui-button",
+        "z": "7fce9a310513dd97",
+        "group": "87c860f57c563b67",
+        "name": "",
+        "label": "Reconocer Falla",
+        "order": 4,
+        "width": "3",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "true",
+        "payloadType": "bool",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 280,
+        "y": 420,
+        "wires": [
+            [
+                "35b83df8c187afeb"
+            ]
+        ]
+    },
+    {
+        "id": "4063dd31d62f73f4",
+        "type": "ui-led",
+        "z": "7fce9a310513dd97",
+        "name": "Motor",
+        "group": "87c860f57c563b67",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "label": "Estado Motor",
+        "labelPlacement": "left",
+        "labelAlignment": "center",
+        "states": [
+            {
+                "value": "false",
+                "valueType": "bool",
+                "color": "#d6d6d6"
+            },
+            {
+                "value": "true",
+                "valueType": "bool",
+                "color": "#00ff00"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showBorder": true,
+        "showGlow": true,
+        "x": 490,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "35b83df8c187afeb",
+        "type": "ui-led",
+        "z": "7fce9a310513dd97",
+        "name": "Estado Falla",
+        "group": "87c860f57c563b67",
+        "order": 7,
+        "width": "3",
+        "height": "2",
+        "label": "Estado  Falla",
+        "labelPlacement": "left",
+        "labelAlignment": "center",
+        "states": [
+            {
+                "value": "false",
+                "valueType": "bool",
+                "color": "#d6d6d6"
+            },
+            {
+                "value": "true",
+                "valueType": "bool",
+                "color": "#00ff00"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showBorder": true,
+        "showGlow": true,
+        "x": 550,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "d335d37871915d2f",
+        "type": "ui-text",
+        "z": "7fce9a310513dd97",
+        "group": "87c860f57c563b67",
+        "order": 5,
+        "width": "3",
+        "height": "2",
+        "name": "Velocidad Motor [ RPM] : ",
+        "label": "Velocidad Motor [ RPM] : ",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 610,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "dba19793212117e3",
+        "type": "ui-template",
+        "z": "7fce9a310513dd97",
+        "group": "87c860f57c563b67",
+        "page": "",
+        "ui": "",
+        "name": "Imagen Motor",
+        "order": 1,
+        "width": "2",
+        "height": "2",
+        "head": "",
+        "format": "<style>\n    .resize {\n        max-width: 100%;\n    }\n</style>\n<image src=\"http://localhost:1880/motor.jpg\" class=\"resize\">",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 300,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    }
+]
